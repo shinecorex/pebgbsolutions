@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 export default function ServiceCard({ service }) {
   return (
     <article
-      className="group relative flex flex-col bg-white border border-[#CDD8D4] overflow-hidden card-lift"
+      className="group relative flex flex-col bg-[#F7FAF9] border border-[#CDD8D4] overflow-hidden card-lift"
       style={{ transition: "transform 0.35s cubic-bezier(0.34,1.4,0.64,1), box-shadow 0.35s ease, border-color 0.25s" }}
     >
       {/* Image */}
