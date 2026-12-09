@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import {
   Phone,
   Mail,
@@ -95,7 +95,7 @@ export default function Contact() {
   };
 
   const inputClass = (field) =>
-    `w-full px-4 py-3 text-sm bg-[#F5F0E8] border rounded-sm focus:bg-white focus:outline-none focus:ring-1 transition-all duration-200 ${
+    `w-full px-4 py-3 text-sm bg-[#EEF2F0] border rounded-sm focus:bg-[#F7FAF9] focus:outline-none focus:ring-1 transition-all duration-200 ${
       errors[field]
         ? "border-red-400 focus:ring-red-400"
         : "border-stone-300 focus:border-amber-600 focus:ring-amber-600"
@@ -118,7 +118,7 @@ export default function Contact() {
       />
 
       {/* Main contact section */}
-      <section className="py-16 lg:py-24 bg-[#EEE5D8] border-b border-stone-200">
+      <section className="py-16 lg:py-24 bg-[#E6EDEA] border-b border-[#CDD8D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
 
@@ -218,8 +218,8 @@ export default function Contact() {
 
             {/* ── RIGHT: Inquiry form (7 cols) ── */}
             <div className="lg:col-span-7 reveal-right" ref={rightRef}>
-              <div className="bg-white border border-stone-200 p-7 sm:p-10 rounded-sm shadow-xl shadow-slate-900/5">
-                <div className="border-b border-stone-200 pb-6 mb-8">
+              <div className="border rounded-sm p-7 sm:p-10 shadow-xl shadow-slate-900/5" style={{ background: "#F7FAF9", borderColor: "#CDD8D4" }}>
+                <div className="border-b border-[#CDD8D4] pb-6 mb-8">
                   <h3 className="text-xl sm:text-2xl font-black text-[#101C2C] tracking-tight font-sans">
                     Project Quotation & Technical Inquiry
                   </h3>
@@ -252,7 +252,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div className="p-4 bg-stone-50 border border-stone-200 rounded-sm text-xs space-y-2">
+                    <div className="p-4 bg-[#EEF2F0] border border-[#CDD8D4] rounded-sm text-xs space-y-2">
                       <p><strong className="text-slate-800">Interested Service:</strong> {servicesData.find((s) => s.slug === submittedData.service)?.title}</p>
                       <p><strong className="text-slate-800">Client Contact:</strong> {submittedData.phone} | {submittedData.email}</p>
                       {submittedData.projectLocation && <p><strong className="text-slate-800">Location:</strong> {submittedData.projectLocation}</p>}
@@ -268,7 +268,7 @@ export default function Contact() {
                         <ExternalLink className="w-4 h-4" />
                         <span>Send to WhatsApp</span>
                       </a>
-                      <button type="button" onClick={() => setSubmitted(false)} className="px-4 py-3 bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs font-semibold rounded-sm transition-colors">
+                      <button type="button" onClick={() => setSubmitted(false)} className="px-4 py-3 bg-[#E6EDEA] hover:bg-[#DCE6E2] text-slate-700 text-xs font-semibold rounded-sm transition-colors">
                         Edit Details
                       </button>
                     </div>

@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+﻿import { useParams, Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -26,7 +26,7 @@ export default function ServiceDetail() {
 
   if (!service) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 text-center bg-[#EEE5D8]">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 text-center bg-[#E6EDEA]">
         <h1 className="text-2xl font-bold text-[#101C2C]">Service Not Found</h1>
         <p className="text-slate-600 mt-2 text-sm">The requested engineering service could not be located.</p>
         <Link
@@ -59,7 +59,7 @@ export default function ServiceDetail() {
       />
 
       {/* Main content */}
-      <section className="py-16 lg:py-24 bg-[#F5F0E8] border-b border-stone-200">
+      <section className="py-16 lg:py-24 bg-[#EEF2F0] border-b border-[#CDD8D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             {/* ── LEFT COLUMN (8 cols) ── */}
@@ -98,7 +98,7 @@ export default function ServiceDetail() {
                   {service.capabilities.map((cap, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-4 bg-white border border-stone-200 rounded-sm hover:border-orange-300 hover:shadow-sm transition-all duration-200"
+                      className="flex items-start gap-3 p-4 rounded-sm hover:shadow-sm transition-all duration-200" style={{ background: "#F7FAF9", border: "1px solid #CDD8D4" }}
                     >
                       <CheckCircle2 className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                       <span className="text-sm text-slate-700 leading-relaxed">{cap}</span>
@@ -138,7 +138,7 @@ export default function ServiceDetail() {
                   {service.applications.map((app, idx) => (
                     <div
                       key={idx}
-                      className="reveal flex items-center gap-3 p-3.5 border border-stone-200 rounded-sm bg-white text-sm font-medium text-slate-800 hover:border-orange-300 hover:bg-orange-50/40 transition-all duration-200"
+                      className="reveal flex items-center gap-3 p-3.5 rounded-sm text-sm font-medium text-slate-800 hover:bg-amber-50/30 transition-all duration-200" style={{ background: "#F7FAF9", border: "1px solid #CDD8D4" }}
                     >
                       <span className="w-2 h-2 rounded-full bg-amber-600 shrink-0" />
                       <span>{app}</span>
@@ -184,7 +184,7 @@ export default function ServiceDetail() {
               </div>
 
               {/* Other services list */}
-              <div className="p-6 bg-white border border-stone-200 rounded-sm shadow-sm">
+              <div className="p-6 rounded-sm shadow-sm" style={{ background: "#F7FAF9", border: "1px solid #CDD8D4" }}>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#101C2C] border-l-2 border-amber-500 pl-3 font-mono">
                   Other Engineering Services
                 </h4>

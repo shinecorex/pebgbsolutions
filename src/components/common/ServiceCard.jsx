@@ -1,14 +1,14 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export default function ServiceCard({ service }) {
   return (
     <article
-      className="group relative flex flex-col bg-white border border-[#DDD5C9] overflow-hidden card-lift"
+      className="group relative flex flex-col bg-white border border-[#CDD8D4] overflow-hidden card-lift"
       style={{ transition: "transform 0.35s cubic-bezier(0.34,1.4,0.64,1), box-shadow 0.35s ease, border-color 0.25s" }}
     >
       {/* Image */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#E8DFD2] img-zoom-container">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#D4E0DC] img-zoom-container">
         <img
           src={service.image}
           alt={service.title}
@@ -47,7 +47,7 @@ export default function ServiceCard({ service }) {
           {service.tagline}
         </p>
 
-        <div className="mt-5 pt-4 border-t border-[#E8DFD2] flex items-center justify-between">
+        <div className="mt-5 pt-4 border-t border-[#CDD8D4] flex items-center justify-between">
           <Link
             to={`/services/${service.slug}`}
             className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#17191C] group-hover:text-[#D97706] transition-colors"

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Maximize2 } from "lucide-react";
 import SEO from "../components/common/SEO";
@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       {/* ══ 3. INTRO — editorial two-column ══════════════════════ */}
-      <section className="py-24 lg:py-32" style={{ background: "#F5F0E8" }}>
+      <section className="py-24 lg:py-32" style={{ background: "#EEF2F0" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
@@ -128,7 +128,7 @@ export default function Home() {
                 GB Solutions has recently delivered a perfect solution for rapid multi-storied constructions — the best combination of concrete and steel structural composite building solutions. A multi-storey building can be built in a fraction of conventional time.
               </p>
 
-              <div className="mt-8 space-y-4 pt-7 border-t border-[#DDD5C9]">
+              <div className="mt-8 space-y-4 pt-7 border-t border-[#CDD8D4]">
                 {[
                   { bold: "30–40% Faster:",           text: "PEB construction beats traditional civil or masonry methods by 30 to 40%." },
                   { bold: "Tropical Climate Rated:",   text: "Excellent insulation effects — well suited for India's tropical climate." },
@@ -200,7 +200,7 @@ export default function Home() {
       </section>
 
       {/* ══ 5. SERVICES — warm champagne ══════════════════════════ */}
-      <section className="py-24 lg:py-32" style={{ background: "#EEE5D8" }}>
+      <section className="py-24 lg:py-32" style={{ background: "#E6EDEA" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <SectionHeading
@@ -263,7 +263,7 @@ export default function Home() {
       </section>
 
       {/* ══ 7. GALLERY — warm ivory ═══════════════════════════════ */}
-      <section className="py-24 lg:py-32" style={{ background: "#F5F0E8" }}>
+      <section className="py-24 lg:py-32" style={{ background: "#EEF2F0" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
           <SectionHeading
             eyebrow="Visual Gallery"
@@ -283,7 +283,7 @@ export default function Home() {
                 } ${idx === 3 ? "lg:col-span-2" : ""}`}
                 style={{ boxShadow: "0 4px 24px -4px rgba(23,25,28,0.12)" }}
               >
-                <div className={`${idx === 3 ? "aspect-[2/1]" : "aspect-[4/3]"} bg-[#DDD5C9]`}>
+                <div className={`${idx === 3 ? "aspect-[2/1]" : "aspect-[4/3]"} bg-[#CDD8D4]`}>
                   <img src={img.src} alt={img.title}
                     className="w-full h-full object-cover transition-transform duration-700"
                     loading="lazy" />

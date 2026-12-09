@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Building2,
@@ -55,12 +55,12 @@ export default function About() {
       />
 
       {/* ── CEO MESSAGE (ivory bg) ── */}
-      <section className="py-20 lg:py-28" style={{ background: "#F5F0E8" }}>
+      <section className="py-20 lg:py-28" style={{ background: "#EEF2F0" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Message card */}
             <div className="lg:col-span-7 reveal" ref={ceoRef}>
-              <div className="bg-white border border-stone-200 rounded-sm p-7 sm:p-10 shadow-lg shadow-slate-900/5 relative overflow-hidden">
+              <div className="border rounded-sm p-7 sm:p-10 shadow-lg shadow-slate-900/5 relative overflow-hidden" style={{ background: "#F7FAF9", borderColor: "#CDD8D4" }}>
                 {/* Background watermark quote */}
                 <div className="absolute top-4 right-5 text-amber-600/8 pointer-events-none">
                   <Quote className="w-20 h-20" />
@@ -87,7 +87,7 @@ export default function About() {
                   )}
                 </div>
 
-                <div className="mt-7 pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="mt-7 pt-6 border-t border-[#CDD8D4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-base font-bold text-[#101C2C]">
                       — {companyInfo.owner.name}
@@ -107,7 +107,7 @@ export default function About() {
             <div className="lg:col-span-5 flex flex-col items-center text-center reveal-right" ref={ceoImgRef}>
               <div className="relative">
                 <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-orange-500/20 via-transparent to-slate-200/40 -z-10" />
-                <div className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-stone-100 ring-2 ring-orange-500/30 img-zoom-container">
+                <div className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-[#E6EDEA] ring-2 ring-orange-500/30 img-zoom-container">
                   <img
                     src="/images/CEO.png"
                     alt={companyInfo.owner.name}
@@ -131,7 +131,7 @@ export default function About() {
       </section>
 
       {/* ── COMPANY INFO (white bg) ── */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="py-16 lg:py-20 border-b" style={{ background: "#EEF2F0", borderColor: "#CDD8D4" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 reveal" ref={infoRef}>
@@ -152,7 +152,7 @@ export default function About() {
                       { key: "Name of the Promoter", val: companyInfo.promoter.name, highlight: true },
                       { key: "Promoter Contact", val: `Phone: ${companyInfo.promoter.phone} | Mail: ${companyInfo.promoter.email}`, highlight: false },
                     ].map((row, i) => (
-                      <tr key={i} className={i % 2 === 0 ? "bg-slate-50/60" : "bg-white"}>
+                      <tr key={i} className={i % 2 === 0 ? "bg-[#EEF2F0]/60" : "bg-[#F7FAF9]"}>
                         <td className="px-4 py-3 font-mono font-bold text-slate-500 uppercase text-xs w-2/5">
                           {row.key}
                         </td>
@@ -241,7 +241,7 @@ export default function About() {
       </section>
 
       {/* ── PROJECT PROPOSAL (cream bg) ── */}
-      <section className="py-16 lg:py-20 bg-[#EEE5D8] border-b border-stone-200">
+      <section className="py-16 lg:py-20 bg-[#E6EDEA] border-b border-[#CDD8D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Project Proposal"
@@ -250,7 +250,7 @@ export default function About() {
           />
 
           <div ref={projectRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 reveal">
-            <div className="lg:col-span-7 bg-white border border-stone-200 p-7 sm:p-9 rounded-sm shadow-sm">
+            <div className="lg:col-span-7 border rounded-sm p-7 sm:p-9 shadow-sm" style={{ background: "#F7FAF9", borderColor: "#CDD8D4" }}>
               <h3 className="text-base sm:text-lg font-bold text-[#101C2C] flex items-center gap-2 mb-5">
                 <ShieldCheck className="w-5 h-5 text-amber-600" />
                 Employment & Social Impact
@@ -258,7 +258,7 @@ export default function About() {
               <p className="text-sm text-slate-600 leading-relaxed">
                 The allotment of land under the Scheduled Castes scheme will foster economic empowerment, social inclusion, and sustainable development for marginalized communities. By facilitating the establishment of industries and enterprises, this initiative will create employment opportunities, enhance skill development, and improve livelihoods.
               </p>
-              <div className="mt-6 space-y-3 pt-5 border-t border-stone-200">
+              <div className="mt-6 space-y-3 pt-5 border-t border-[#CDD8D4]">
                 {companyInfo.projectProposal.socialImpact.slice(1).map((point, idx) => (
                   <div key={idx} className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
@@ -290,7 +290,7 @@ export default function About() {
       </section>
 
       {/* ── EQUIPMENT LIST (white bg) ── */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="py-16 lg:py-20 border-b" style={{ background: "#EEF2F0", borderColor: "#CDD8D4" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <SectionHeading
@@ -305,12 +305,12 @@ export default function About() {
                 placeholder="Search equipment..."
                 value={equipmentFilter}
                 onChange={(e) => setEquipmentFilter(e.target.value)}
-                className="w-full sm:w-auto px-4 py-2.5 text-xs border border-slate-300 rounded-sm focus:outline-none focus:border-amber-600 bg-white focus:ring-1 focus:ring-amber-600 transition-colors"
+                className="w-full sm:w-auto px-4 py-2.5 text-xs border border-slate-300 rounded-sm focus:outline-none focus:border-amber-600 bg-[#F7FAF9] focus:ring-1 focus:ring-amber-600 transition-colors"
               />
             </div>
           </div>
 
-          <div className="border border-slate-200 rounded-sm overflow-hidden bg-white shadow-md">
+          <div className="rounded-sm overflow-hidden shadow-md" style={{ border: "1px solid #CDD8D4", background: "#F7FAF9" }}>
             <div className="max-h-[500px] overflow-y-auto">
               <table className="w-full text-xs text-left min-w-[360px]">
                 <thead className="sticky top-0 bg-[#101C2C] text-white border-b border-slate-700 z-10">
@@ -323,7 +323,7 @@ export default function About() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredEquipment.map((eq, i) => (
-                    <tr key={i} className={`hover:bg-orange-50/40 transition-colors ${i % 2 === 0 ? "bg-white" : "bg-slate-50/60"}`}>
+                    <tr key={i} className={`hover:bg-amber-50/30 transition-colors ${i % 2 === 0 ? "bg-[#F7FAF9]" : "bg-[#EEF2F0]/60"}`}>
                       <td className="px-4 py-2.5 font-mono text-slate-400">{i + 1}</td>
                       <td className="px-4 py-2.5 font-semibold text-slate-500">{eq.class}</td>
                       <td className="px-4 py-2.5 font-medium text-slate-800">{eq.name}</td>
@@ -333,7 +333,7 @@ export default function About() {
                 </tbody>
               </table>
             </div>
-            <div className="p-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 text-right">
+            <div className="p-3 border-t text-xs text-slate-500 text-right" style={{ background: "#EEF2F0", borderColor: "#CDD8D4" }}>
               Total {companyInfo.equipmentList.length} Heavy Construction Equipment Assets
             </div>
           </div>

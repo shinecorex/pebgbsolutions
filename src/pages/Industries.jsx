@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -103,7 +103,7 @@ export default function Industries() {
       </section>
 
       {/* Industry articles — alternating ivory/cream */}
-      <section className="py-16 border-b border-stone-200">
+      <section className="py-16 border-b border-[#CDD8D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {industriesData.map((ind, index) => {
             const isEven = index % 2 === 1;
@@ -114,7 +114,7 @@ export default function Industries() {
                 key={ind.id}
                 id={ind.id}
                 className={`scroll-mt-28 rounded-sm overflow-hidden shadow-md border ${
-                  index % 2 === 0 ? "bg-[#F5F0E8] border-stone-200" : "bg-[#101C2C] border-slate-700/40"
+                  index % 2 === 0 ? "bg-[#EEF2F0] border-[#CDD8D4]" : "bg-[#101C2C] border-slate-700/40"
                 }`}
               >
                 <div className={`grid grid-cols-1 lg:grid-cols-12 items-stretch`}>
@@ -176,7 +176,7 @@ export default function Industries() {
                       </div>
 
                       {/* Advantages */}
-                      <div className={`mt-5 pt-5 border-t ${index % 2 === 0 ? "border-stone-200" : "border-slate-700/40"}`}>
+                      <div className={`mt-5 pt-5 border-t ${index % 2 === 0 ? "border-[#CDD8D4]" : "border-slate-700/40"}`}>
                         <h4 className={`text-xs font-bold uppercase tracking-wider mb-2.5 border-l-2 pl-3 font-mono ${index % 2 === 0 ? "border-slate-300 text-slate-700" : "border-slate-500 text-slate-300"}`}>
                           Documented PEB Advantages
                         </h4>
@@ -191,7 +191,7 @@ export default function Industries() {
                       </div>
                     </div>
 
-                    <div className={`mt-7 pt-5 border-t flex items-center justify-between ${index % 2 === 0 ? "border-stone-200" : "border-slate-700/40"}`}>
+                    <div className={`mt-7 pt-5 border-t flex items-center justify-between ${index % 2 === 0 ? "border-[#CDD8D4]" : "border-slate-700/40"}`}>
                       <Link
                         to="/contact"
                         className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-500 hover:text-amber-400 group"

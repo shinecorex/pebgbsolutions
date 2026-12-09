@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, ChevronRight, Layers } from "lucide-react";
 import SEO from "../components/common/SEO";
@@ -83,7 +83,7 @@ export default function Services() {
       </section>
 
       {/* Services grid — cream bg */}
-      <section className="py-20 bg-[#EEE5D8] border-b border-stone-200">
+      <section className="py-20 bg-[#E6EDEA] border-b border-[#CDD8D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={servicesRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredServices.map((service) => (

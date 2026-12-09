@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+﻿import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
@@ -59,7 +59,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col text-[#17191C] font-sans selection:bg-[#D97706] selection:text-white" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: "#F5F0E8" }}>
+      <div className="min-h-screen flex flex-col text-[#17191C] font-sans selection:bg-[#D97706] selection:text-white" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: "#EEF2F0" }}>
         <Navbar />
         <main className="flex-grow">
           <Routes>

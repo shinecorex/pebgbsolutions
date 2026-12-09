@@ -8,13 +8,13 @@
    DESIGN TOKENS
 ═══════════════════════════════════════════════════════════ */
 :root {
-  /* ── Light warm palette ── */
-  --ivory:       #F5F0E8;
-  --champagne:   #EEE5D8;
-  --beige:       #E8DFD2;
-  --warm-stone:  #DDD5C9;
-  --greige:      #E5E0D8;
-  --parchment:   #F9F5EF;
+  /* ── Light warm palette → soft sage/blue-grey ── */
+  --ivory:       #EEF2F0;
+  --champagne:   #E6EDEA;
+  --beige:       #DCE6E2;
+  --warm-stone:  #CDD8D4;
+  --greige:      #D8E2DE;
+  --parchment:   #F0F4F2;
 
   /* ── Dark contrast palette ── */
   --charcoal:    #17191C;
@@ -89,7 +89,7 @@
    SCROLLBAR
 ═══════════════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-track { background: #EEF2F0; }
 ::-webkit-scrollbar-thumb { background: var(--warm-stone); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 
