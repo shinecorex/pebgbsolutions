@@ -59,7 +59,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col text-[#17191C] font-sans selection:bg-[#D97706] selection:text-white" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: "#EEF2F0" }}>
+      <div className="min-h-screen flex flex-col text-[#17191C] font-sans selection:bg-[#D97706] selection:text-white" style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: "#DCEAF5" }}>
         <Navbar />
         <main className="flex-grow">
           <Routes>

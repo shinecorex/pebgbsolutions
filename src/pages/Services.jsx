@@ -83,7 +83,7 @@ export default function Services() {
       </section>
 
       {/* Services grid — cream bg */}
-      <section className="py-20 bg-[#E6EDEA] border-b border-[#CDD8D4]">
+      <section className="py-20 bg-[#D5E2EC] border-b border-[#B8CEDF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div ref={servicesRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {filteredServices.map((service) => (

@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════
+﻿/* ═══════════════════════════════════════════════════════════
    GOOGLE FONTS — must precede all rules
 ═══════════════════════════════════════════════════════════ */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400;1,9..40,700&family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
@@ -9,12 +9,12 @@
 ═══════════════════════════════════════════════════════════ */
 :root {
   /* ── Light warm palette → soft sage/blue-grey ── */
-  --ivory:       #EEF2F0;
-  --champagne:   #E6EDEA;
-  --beige:       #DCE6E2;
-  --warm-stone:  #CDD8D4;
-  --greige:      #D8E2DE;
-  --parchment:   #F0F4F2;
+  --ivory:       #DCEAF5;
+  --champagne:   #D5E2EC;
+  --beige:       #C9DCEB;
+  --warm-stone:  #B8CEDF;
+  --greige:      #C9DCEB;
+  --parchment:   #EBF3FA;
 
   /* ── Dark contrast palette ── */
   --charcoal:    #17191C;
@@ -89,7 +89,7 @@
    SCROLLBAR
 ═══════════════════════════════════════════════════════════ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #EEF2F0; }
+::-webkit-scrollbar-track { background: #DCEAF5; }
 ::-webkit-scrollbar-thumb { background: var(--warm-stone); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
 

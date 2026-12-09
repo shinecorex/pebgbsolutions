@@ -127,9 +127,9 @@ export default function Products() {
       </section>
 
       {/* Products grid — cream bg */}
-      <section className="py-16 sm:py-20 bg-[#E6EDEA] border-b border-[#CDD8D4]">
+      <section className="py-16 sm:py-20 bg-[#D5E2EC] border-b border-[#B8CEDF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-10 pb-5 border-b border-[#CDD8D4]">
+          <div className="flex items-center justify-between mb-10 pb-5 border-b border-[#B8CEDF]">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-[#101C2C] tracking-tight font-sans">
                 Building Portfolio Classifications
@@ -147,7 +147,7 @@ export default function Products() {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="p-14 text-center rounded-sm shadow-sm" style={{ background: "#F7FAF9", border: "1px solid #CDD8D4" }}>
+            <div className="p-14 text-center rounded-sm shadow-sm" style={{ background: "#F0F6FA", border: "1px solid #B8CEDF" }}>
               <Building2 className="w-14 h-14 text-stone-300 mx-auto mb-4" />
               <h3 className="text-lg font-bold text-[#101C2C]">No matching products found</h3>
               <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
@@ -166,14 +166,14 @@ export default function Products() {
               {filteredProducts.map(([categoryName, subItems]) => (
                 <div
                   key={categoryName}
-                  className="reveal border rounded-sm shadow-sm hover:border-amber-500/50 hover:shadow-xl hover:shadow-slate-900/8 transition-all duration-350 flex flex-col justify-between overflow-hidden group card-hover" style={{ background: "#F7FAF9", borderColor: "#CDD8D4" }}
+                  className="reveal border rounded-sm shadow-sm hover:border-amber-500/50 hover:shadow-xl hover:shadow-slate-900/8 transition-all duration-350 flex flex-col justify-between overflow-hidden group card-hover" style={{ background: "#F0F6FA", borderColor: "#B8CEDF" }}
                 >
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="w-11 h-11 rounded-sm bg-[#101C2C] border border-slate-700/50 flex items-center justify-center shrink-0 group-hover:bg-amber-600 transition-colors duration-300">
                         {getCategoryIcon(categoryName)}
                       </div>
-                      <span className="text-[11px] font-mono font-bold text-slate-500 bg-[#E6EDEA] px-2.5 py-1 rounded-sm border border-[#CDD8D4]">
+                      <span className="text-[11px] font-mono font-bold text-slate-500 bg-[#D5E2EC] px-2.5 py-1 rounded-sm border border-[#B8CEDF]">
                         {subItems.length} Products
                       </span>
                     </div>
@@ -182,7 +182,7 @@ export default function Products() {
                       {categoryName}
                     </h3>
 
-                    <div className="mt-4 pt-4 border-t border-[#D5DFDB] space-y-2">
+                    <div className="mt-4 pt-4 border-t border-[#B8CEDF] space-y-2">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
                         Sub-Products & Scope:
                       </p>
@@ -197,7 +197,7 @@ export default function Products() {
                     </div>
                   </div>
 
-                  <div className="p-4 bg-[#EEF2F0] border-t border-[#D5DFDB] flex items-center justify-between">
+                  <div className="p-4 bg-[#DCEAF5] border-t border-[#B8CEDF] flex items-center justify-between">
                     <span className="text-[11px] text-slate-500">Standard / Turnkey Execution</span>
                     <Link
                       to="/contact"
