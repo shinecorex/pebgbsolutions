@@ -14,6 +14,8 @@ export default function ServiceCard({ service }) {
           alt={service.title}
           className="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
         />
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#17191C]/65 via-transparent to-transparent opacity-80 group-hover:opacity-50 transition-opacity duration-400" />

@@ -21,11 +21,11 @@ const galleryImages = [
 ];
 
 const products5 = [
-  { slug: "steel-frames",          name: "Steel Frames",           desc: "Pre-engineered steel components for robust, flexible industrial construction." },
-  { slug: "precast-concrete-panels",name:"Precast Concrete",       desc: "Factory-molded sections for walls, floors, and roofing." },
-  { slug: "modular-building-units", name: "Modular Building Units", desc: "Prefabricated sections combined to create functional spaces." },
-  { slug: "light-gauge-steel",      name: "Light Gauge Steel",      desc: "Lightweight high-strength framing ideal for quick-build units." },
-  { slug: "sandwich-panels",        name: "Sandwich Panels",        desc: "Insulated panels for walls and roofing — tropical climate rated." },
+  { slug: "steel-frames",           name: "Steel Frames",           desc: "Pre-engineered steel components for robust, flexible industrial construction.", image: "/images/stock/steel-frames.jpg" },
+  { slug: "precast-concrete-panels", name: "Precast Concrete",       desc: "Factory-molded sections for walls, floors, and roofing.", image: "/images/stock/precast-concrete-panels.jpg" },
+  { slug: "modular-building-units",  name: "Modular Building Units", desc: "Prefabricated sections combined to create functional spaces.", image: "/images/stock/modular-building-units.jpg" },
+  { slug: "light-gauge-steel",       name: "Light Gauge Steel",      desc: "Lightweight high-strength framing ideal for quick-build units.", image: "/images/stock/light-gauge-steel.jpg" },
+  { slug: "sandwich-panels",         name: "Sandwich Panels",        desc: "Insulated panels for walls and roofing — tropical climate rated.", image: "/images/stock/sandwich-panels.jpg" },
 ];
 
 export default function Home() {
@@ -172,6 +172,16 @@ export default function Home() {
                 className="reveal group flex flex-col border card-lift card-lift-dark hover:border-[#D97706]/40 transition-colors duration-300"
                 style={{ background: "#17191C", borderColor: "rgba(255,255,255,0.07)" }}
               >
+                <div className="aspect-[16/10] overflow-hidden bg-[#C5D8EA]">
+                  <img
+                    src={p.image}
+                    alt={`${p.name} stock photo`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                  />
+                </div>
                 {/* Number accent */}
                 <div className="px-5 pt-6">
                   <span className="text-6xl font-black opacity-6 leading-none select-none block"

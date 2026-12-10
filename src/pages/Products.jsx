@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, useEffect } from "react";
+﻿import { useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   Building2,
@@ -12,21 +12,24 @@ import {
 } from "lucide-react";
 import SEO from "../components/common/SEO";
 import PageHero from "../components/common/PageHero";
-import SectionHeading from "../components/common/SectionHeading";
 import CTASection from "../components/common/CTASection";
-import { products } from "../data/products";
+import { products, productImages } from "../data/products";
 import { useRevealGroup } from "../hooks/useReveal";
 
 export default function Products() {
-  const [searchParams] = useSearchParams();
-  const initialCategory = searchParams.get("category") || "";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedFilter = searchParams.get("category") || "all";
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState(initialCategory || "all");
 
-  useEffect(() => {
-    if (initialCategory) setSelectedFilter(initialCategory);
-  }, [initialCategory]);
+  const setCategoryFilter = (category) => {
+    setSearchParams((previousParams) => {
+      const nextParams = new URLSearchParams(previousParams);
+      if (category === "all") nextParams.delete("category");
+      else nextParams.set("category", category);
+      return nextParams;
+    }, { replace: true });
+  };
 
   const categories = Object.keys(products);
 
@@ -54,7 +57,7 @@ export default function Products() {
     return <Building2 className="w-5 h-5 text-amber-500" />;
   };
 
-  const cardsRef = useRevealGroup(50);
+  const cardsRef = useRevealGroup(50, { threshold: 0 });
   const assuranceRef = useRevealGroup(100);
 
   return (
@@ -69,7 +72,7 @@ export default function Products() {
         eyebrow="Engineered Catalog"
         subtitle="Turnkey pre-engineered steel buildings, industrial sheds, logistics warehouses, processing plants, and commercial structures tailored to client specifications."
         breadcrumbs={[{ label: "Products" }]}
-        image="/new/WhatsApp Image 2026-11-28 at 19.53.14.jpeg"
+        image="/images/stock/industrial-buildings.jpg"
         badgeText={`${categories.length} Specialized Building Product Classifications`}
       />
 
@@ -98,7 +101,7 @@ export default function Products() {
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
               <button
                 type="button"
-                onClick={() => setSelectedFilter("all")}
+                onClick={() => setCategoryFilter("all")}
                 className={`px-3.5 py-1.5 text-xs font-semibold rounded-sm transition-all whitespace-nowrap ${
                   selectedFilter === "all"
                     ? "bg-amber-600 text-white font-bold shadow-md shadow-orange-900/40"
@@ -111,7 +114,7 @@ export default function Products() {
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setSelectedFilter(cat)}
+                  onClick={() => setCategoryFilter(cat)}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-sm transition-all whitespace-nowrap ${
                     selectedFilter === cat
                       ? "bg-amber-600 text-white font-bold"
@@ -140,7 +143,7 @@ export default function Products() {
               </p>
             </div>
             {selectedFilter !== "all" && (
-              <button type="button" onClick={() => setSelectedFilter("all")} className="text-xs font-bold text-amber-600 hover:text-orange-700">
+              <button type="button" onClick={() => setCategoryFilter("all")} className="text-xs font-bold text-amber-600 hover:text-orange-700">
                 Reset Filter
               </button>
             )}
@@ -155,7 +158,7 @@ export default function Products() {
               </p>
               <button
                 type="button"
-                onClick={() => { setSearchTerm(""); setSelectedFilter("all"); }}
+                onClick={() => { setSearchTerm(""); setCategoryFilter("all"); }}
                 className="mt-6 px-5 py-3 bg-amber-600 text-white font-bold text-xs uppercase tracking-wider rounded-sm"
               >
                 View All Products
@@ -168,6 +171,16 @@ export default function Products() {
                   key={categoryName}
                   className="reveal border rounded-sm shadow-sm hover:border-amber-500/50 hover:shadow-xl hover:shadow-slate-900/8 transition-all duration-350 flex flex-col justify-between overflow-hidden group card-hover" style={{ background: "#F0F6FA", borderColor: "#B8CEDF" }}
                 >
+                  <div className="aspect-[16/10] overflow-hidden bg-[#C5D8EA]">
+                    <img
+                      src={productImages[categoryName]}
+                      alt={`${categoryName} stock photo`}
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="w-11 h-11 rounded-sm bg-[#101C2C] border border-slate-700/50 flex items-center justify-center shrink-0 group-hover:bg-amber-600 transition-colors duration-300">

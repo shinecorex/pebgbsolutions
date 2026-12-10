@@ -89,4 +89,29 @@ const products = {
   ],
 };
 
-export { products };
+const productImages = {
+  "Industrial Buildings": "/images/stock/industrial-buildings.jpg",
+  Warehouses: "/images/stock/warehouses.jpg",
+  Godowns: "/images/stock/godowns.jpg",
+  "Rice Mills": "/images/stock/rice-mills.jpg",
+  "Cotton Mills": "/images/stock/cotton-mills.jpg",
+  "Function Halls": "/images/stock/function-halls.jpg",
+  "Convention Halls": "/images/stock/convention-halls.jpg",
+  "Community Halls": "/images/stock/community-halls.jpg",
+  "Educational Buildings": "/images/stock/educational-buildings.jpg",
+  "Sports Buildings": "/images/stock/sports-buildings.jpg",
+  Showrooms: "/images/stock/showrooms.jpg",
+  "Automobile Workshops": "/images/stock/automobile-workshops.jpg",
+  "Engineering Industries": "/images/stock/engineering-industries.jpg",
+  "Pharma Industries": "/images/stock/pharma-industries.jpg",
+  "Chemical Industries": "/images/stock/chemical-industries.jpg",
+  "Power Plants": "/images/stock/power-plants.jpg",
+  "Cold Storage": "/images/stock/cold-storage.jpg",
+  Logistics: "/images/stock/logistics.jpg",
+  "Aircraft Hangars": "/images/stock/aircraft-hangars.jpg",
+  "Textile Industries": "/images/stock/textile-industries.jpg",
+  "Cement Industries": "/images/stock/cement-industries.jpg",
+  "Sugar Industries": "/images/stock/sugar-industries.jpg",
+};
+
+export { products, productImages };

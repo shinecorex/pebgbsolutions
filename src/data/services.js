@@ -6,7 +6,7 @@ export const servicesData = [
     shortTitle: "Pre-Engineered Buildings",
     category: "Superstructure Engineering",
     tagline: "Advanced factory-fabricated construction solutions assembled on-site with 30% to 40% faster completion.",
-    image: "/images/og/shed_pre_build.png",
+    image: "/images/stock/pre-engineered-buildings.jpg",
     overview: "Pre-fabricated and engineered building structural products are revolutionizing construction by offering efficient, cost-effective, and durable solutions. These products include factory-made components that are transported and assembled on-site, reducing construction time and labor costs. Pre-Engineered Buildings provide the most economical solution for many building needs, designed, detailed, fabricated, and installed for a wide variety of building needs and end-uses.",
     capabilities: [
       "Components pre-manufactured in factories and assembled on-site",
@@ -48,7 +48,7 @@ export const servicesData = [
     shortTitle: "Steel Frames",
     category: "Structural Products",
     tagline: "Pre-engineered steel components for robust and flexible industrial construction.",
-    image: "/images/og/shed_inner0.png",
+    image: "/images/stock/steel-frames.jpg",
     overview: "Steel Frames consist of pre-engineered steel components designed for robust and flexible construction. Engineered to deliver exceptional durability and strength, these factory-fabricated steel frames offer superior load distribution, wind resistance, and seismic compliance.",
     capabilities: [
       "Pre-engineered steel components for robust and flexible construction",
@@ -89,7 +89,7 @@ export const servicesData = [
     shortTitle: "Precast Concrete",
     category: "Structural Products",
     tagline: "Factory-molded concrete sections for durable walls, floors, and roofing.",
-    image: "/images/og/shed_gate.png",
+    image: "/images/stock/precast-concrete-panels.jpg",
     overview: "Precast Concrete Panels are factory-molded concrete sections designed for walls, floors, and roofing. Manufactured in a controlled environment using advanced machinery, they offer superior finish, precision, and rapid on-site assembly.",
     capabilities: [
       "Factory-molded concrete sections for walls, floors, and roofing",
@@ -125,7 +125,7 @@ export const servicesData = [
     shortTitle: "Modular Building Units",
     category: "Structural Products",
     tagline: "Prefabricated sections that can be combined to create residential and commercial spaces.",
-    image: "/images/og/shed_outer1.png",
+    image: "/images/stock/modular-building-units.jpg",
     overview: "Modular Building Units are prefabricated sections that can be combined to create functional residential, commercial, and industrial operational spaces. Designed for rapid assembly, scalability, and ease of relocation.",
     capabilities: [
       "Prefabricated sections combinable for diverse space requirements",
@@ -161,7 +161,7 @@ export const servicesData = [
     shortTitle: "Light Gauge Steel",
     category: "Structural Products",
     tagline: "High-strength lightweight steel framing ideal for quick-build units.",
-    image: "/images/og/shed_inner3.png",
+    image: "/images/stock/light-gauge-steel.jpg",
     overview: "Light Gauge Steel Structures are ideal for quick-build commercial units, ancillary facilities, and modern structures. Optimized structural members reduce steel usage without compromising strength, significantly cutting down foundation loads and costs.",
     capabilities: [
       "Ideal for quick-build commercial units and structures",
@@ -197,7 +197,7 @@ export const servicesData = [
     shortTitle: "Sandwich Panels",
     category: "Building Envelope",
     tagline: "Insulated structural panels used for walls and roofing, enhancing energy efficiency.",
-    image: "/images/og/shed_side.png",
+    image: "/images/stock/sandwich-panels.jpg",
     overview: "Sandwich Panels are insulated structural panels used for walls and roofing, enhancing energy efficiency and thermal insulation. Well suited for India with its tropical climate as it provides good insulation effects against extreme temperatures.",
     capabilities: [
       "Insulated structural panels used for walls and roofing, enhancing energy efficiency",
@@ -238,7 +238,7 @@ export const servicesData = [
     shortTitle: "Concrete Foundations",
     category: "Civil Construction",
     tagline: "Precision concrete foundations and columns designed around critical anchor bolt reactions.",
-    image: "/images/og/shed_foundation.png",
+    image: "/images/stock/concrete-foundations.jpg",
     overview: "G.B SOLUTION undertakes all kinds of concrete constructions such as concrete foundations, concrete columns, and anchor bolt positioning required to complete a building in totality. Starting with quick design turnaround on critical items such as anchor bolt drawings and building reactions.",
     capabilities: [
       "Undertakes all kinds of concrete constructions: foundations, columns, plinth beams",
@@ -274,7 +274,7 @@ export const servicesData = [
     shortTitle: "Multi-Storied Steel",
     category: "Composite Structures",
     tagline: "The best combination of concrete and steel structural composite building solutions.",
-    image: "/images/og/Logistics.png",
+    image: "/images/stock/multi-storied-steel.jpg",
     overview: "GB solutions have recently brought in a perfect solution for rapid multi-storied constructions in steel structural buildings or commercial complexes. It is the best combination of concrete and steel structural composite building solutions. With this type of construction, a multi-storey building can be built within a short span.",
     capabilities: [
       "Rapid multi-storied constructions in steel structural buildings and commercial complexes",
@@ -310,7 +310,7 @@ export const servicesData = [
     shortTitle: "Turnkey Civil Works",
     category: "Civil Construction",
     tagline: "From concept to commissioning: foundations, columns, and brick masonry flooring.",
-    image: "/images/og/shed_inner2.png",
+    image: "/images/stock/civil-construction.jpg",
     overview: "Our turnkey project services range from concept to commissioning, covering concrete & steel structures. G.B SOLUTION undertakes all kinds of concrete and bricks constructions such as concrete foundations, concrete columns, bricks masonry flooring as required to complete a building in totality.",
     capabilities: [
       "Turnkey project services ranging from concept to commissioning",
@@ -346,7 +346,7 @@ export const servicesData = [
     shortTitle: "Industrial Sheds",
     category: "Industrial Contracting",
     tagline: "Engineered pre-fabricated industrial sheds with large clear spans and durable steel framing.",
-    image: "/images/og/shed_inner1.png",
+    image: "/images/stock/industrial-sheds.jpg",
     overview: "G.B SOLUTION specializes in the complete construction of industrial sheds for warehouses, factories, and commercial spaces. Featuring large clear spans of 30 to 60 meters without columns, our pre-fabricated industrial sheds deliver maximum space efficiency, rapid build times, and high durability.",
     capabilities: [
       "Pre-Engineered Buildings providing the most economical solution for building needs",

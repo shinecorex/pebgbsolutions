@@ -49,7 +49,7 @@ export default function Services() {
         eyebrow="Turnkey Services"
         subtitle="End-to-end industrial construction capabilities: pre-engineered buildings, steel frames, precast concrete panels, modular units, light gauge steel, sandwich panels, and turnkey civil construction."
         breadcrumbs={[{ label: "Services" }]}
-        image="/new/WhatsApp Image 2026-11-28 at 19.53.14.jpeg"
+        image="/images/stock/pre-engineered-buildings.jpg"
         badgeText="10 Specialized Industrial Engineering Capabilities"
       />
 
