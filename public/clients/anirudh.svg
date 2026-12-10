@@ -1,0 +1,16 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+  <rect width="320" height="160" fill="#f8f8f2" rx="6"/>
+  <!-- Circular emblem -->
+  <circle cx="80" cy="80" r="58" fill="none" stroke="#1a5c2e" stroke-width="4"/>
+  <!-- Letter A -->
+  <text x="80" y="88" font-family="Georgia,serif" font-size="52" font-weight="bold" fill="#1a5c2e" text-anchor="middle">A</text>
+  <!-- Leaf accent dots -->
+  <ellipse cx="98" cy="38" rx="5" ry="8" fill="#2e7d32" transform="rotate(-20,98,38)"/>
+  <ellipse cx="108" cy="34" rx="4" ry="7" fill="#4caf50" transform="rotate(-40,108,34)"/>
+  <!-- Company name -->
+  <text x="195" y="58" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#1a5c2e" text-anchor="middle">ANIRUDH AGRO</text>
+  <text x="195" y="82" font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#c8860a" text-anchor="middle">PRIVATE LIMITED</text>
+  <!-- Tagline -->
+  <line x1="148" y1="94" x2="242" y2="94" stroke="#1a5c2e" stroke-width="1" opacity="0.4"/>
+  <text x="195" y="112" font-family="Arial,sans-serif" font-size="10" fill="#555" text-anchor="middle">Agro Processing</text>
+</svg>

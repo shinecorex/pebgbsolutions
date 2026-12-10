@@ -315,7 +315,173 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══ 8. CTA ═══════════════════════════════════════════════ */}
+      {/* ══ 8. OUR PROJECTS ══════════════════════════════════════ */}
+      <section className="py-20 lg:py-28" style={{ background: "#17191C" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
+
+          {/* Heading */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+              <div className="eyebrow eyebrow-dark mb-5">Our Projects</div>
+              <h2
+                className="text-4xl sm:text-5xl font-normal text-white"
+                style={{ fontFamily: "'DM Serif Display', serif", letterSpacing: "-0.02em", lineHeight: "1.08" }}
+              >
+                Delivered for Industry Leaders.
+              </h2>
+              <div className="amber-line mt-5" />
+            </div>
+            <p className="text-[#8C9BAE] text-sm max-w-sm leading-relaxed md:text-right">
+              Trusted by leading corporations across pharmaceuticals, agro-processing, hospitality, and commercial sectors.
+            </p>
+          </div>
+
+          {/* Project cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                logo: "/clients/Srikar.jpeg",
+                logoAlt: "Srikar Biotech Private Limited",
+                name: "Srikar Biotech Private Limited",
+                location: "Nacharam, Hyderabad",
+                area: "2,00,000 Sq. Ft.",
+                sector: "Biotechnology",
+              },
+              {
+                logo: "/clients/anirudh.svg",
+                logoAlt: "Anirudh Agro Private Limited",
+                name: "Anirudh Agro Private Limited",
+                location: "Shamshabad, Hyderabad",
+                area: "4,00,000 Sq. Ft.",
+                sector: "Agro Processing",
+              },
+              {
+                logo: "/clients/marriott.jpeg",
+                logoAlt: "Hyderabad Marriott Hotel & Convention",
+                name: "Hyderabad Marriott Hotel & Convention",
+                location: "Secunderabad",
+                area: "6,00,000 Sq. Ft.",
+                sector: "Hospitality",
+              },
+              {
+                logo: "/clients/msn.jpeg",
+                logoAlt: "MSN Pharmachem Private Limited",
+                name: "MSN Pharmachem Private Limited",
+                location: "Kothur, Shamshabad",
+                area: "1,40,000 Sq. Ft.",
+                sector: "Pharmaceuticals",
+              },
+            ].map((p, i) => (
+              <div
+                key={i}
+                className="reveal group flex flex-col border card-lift card-lift-dark hover:border-[#D97706]/40 transition-colors duration-300"
+                style={{
+                  background: "#1E2229",
+                  borderColor: "rgba(255,255,255,0.08)",
+                  transitionDelay: `${i * 80}ms`,
+                }}
+              >
+                {/* Logo area */}
+                <div
+                  className="flex items-center justify-center px-6 py-7 border-b"
+                  style={{ background: "#F7FAF9", borderColor: "rgba(255,255,255,0.06)", minHeight: "120px" }}
+                >
+                  <img
+                    src={p.logo}
+                    alt={p.logoAlt}
+                    className="max-h-16 max-w-[160px] w-auto object-contain"
+                    loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      e.currentTarget.nextSibling.style.display = "flex";
+                    }}
+                  />
+                  {/* Fallback text if logo missing */}
+                  <div
+                    className="hidden items-center justify-center w-full"
+                    style={{ display: "none" }}
+                  >
+                    <span
+                      className="text-[#D97706] font-black text-lg text-center leading-tight"
+                      style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    >
+                      {p.name.split(" ").slice(0, 2).join(" ")}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="p-5 flex flex-col flex-grow">
+                  {/* Sector pill */}
+                  <span
+                    className="inline-block self-start text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 mb-4"
+                    style={{
+                      background: "rgba(217,119,6,0.12)",
+                      border: "1px solid rgba(217,119,6,0.3)",
+                      color: "#D97706",
+                      fontFamily: "'Space Grotesk', sans-serif",
+                    }}
+                  >
+                    {p.sector}
+                  </span>
+
+                  <h3
+                    className="text-sm font-bold text-white leading-snug"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                  >
+                    {p.name}
+                  </h3>
+
+                  <div className="mt-4 pt-4 space-y-2.5" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]" style={{ fontFamily: "'Space Grotesk', sans-serif", minWidth: "52px" }}>
+                        Location
+                      </span>
+                      <span className="text-xs text-[#C5BEB5]">{p.location}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]" style={{ fontFamily: "'Space Grotesk', sans-serif", minWidth: "52px" }}>
+                        Area
+                      </span>
+                      <span
+                        className="text-sm font-black text-[#D97706]"
+                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                      >
+                        {p.area}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom amber accent */}
+                <div className="h-[2px] bg-[#D97706] scale-x-0 group-hover:scale-x-100 transition-transform duration-350 origin-left" />
+              </div>
+            ))}
+          </div>
+
+          {/* Total area strip */}
+          <div
+            className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 px-7 py-5"
+            style={{ background: "rgba(217,119,6,0.08)", border: "1px solid rgba(217,119,6,0.2)" }}
+          >
+            <div className="flex items-center gap-4">
+              <span
+                className="text-3xl font-black text-[#D97706]"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              >
+                13,40,000+
+              </span>
+              <span className="text-sm text-[#8C9BAE]">Sq. Ft. of industrial space delivered across projects</span>
+            </div>
+            <div className="text-[11px] text-[#6B7280] uppercase tracking-wider font-medium" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              Telangana &amp; Andhra Pradesh
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* ══ 9. CTA ═══════════════════════════════════════════════ */}
       <CTASection />
 
       {/* Lightbox */}
