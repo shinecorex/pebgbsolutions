@@ -105,7 +105,7 @@ export default function Contact() {
     <>
       <SEO
         title="Contact Us | Project Inquiries & Quotations"
-        description="Contact G.B SOLUTIONS PEB at Narkoda Village, Shamshabad, Hyderabad. Call +91 95055 52025 or email gbsolutions4@gmail.com for industrial shed and civil contracting quotations."
+        description="Contact G.B SOLUTIONS PEB at Narkoda Village, Shamshabad, Hyderabad. Call +91 95055 52033 or email gbsolutions4@gmail.com for industrial shed and civil contracting quotations."
       />
 
       <PageHero

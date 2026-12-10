@@ -173,7 +173,7 @@ export default function ServiceDetail() {
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/8 hover:bg-white/14 text-white border border-slate-700/50 hover:border-slate-500 font-semibold text-xs tracking-wider rounded-sm transition-all duration-200"
                   >
                     <Phone className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Call +91 95055 52025</span>
+                    <span>Call +91 95055 52033</span>
                   </a>
                 </div>
 
