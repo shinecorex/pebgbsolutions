@@ -295,7 +295,7 @@ export default function Contact() {
                         <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Phone Number <span className="text-amber-600">*</span>
                         </label>
-                        <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 95055 52025" className={inputClass("phone")} />
+                        <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 95055 52033" className={inputClass("phone")} />
                         {errors.phone && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.phone}</p>}
                       </div>
                     </div>
