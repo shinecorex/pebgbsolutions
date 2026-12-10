@@ -39,6 +39,7 @@ export default function Home() {
   const servicesRef  = useRevealGroup(60);
   const advantagesRef= useRevealGroup(50);
   const galleryRef   = useRevealGroup(60);
+  const projectsRef  = useRevealGroup(90);
 
   return (
     <>
@@ -337,7 +338,7 @@ export default function Home() {
           </div>
 
           {/* Project cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div ref={projectsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 logo: "/clients/Srikar.jpeg",
