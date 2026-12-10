@@ -84,15 +84,15 @@ export default function Home() {
               <div className="relative overflow-hidden img-zoom-container shadow-2xl"
                 style={{ boxShadow: "0 32px 80px -16px rgba(23,25,28,0.25)" }}>
                 <img
-                  src="/new/WhatsApp Image 2026-11-28 at 19.53.11 (1).jpeg"
-                  alt="Multi-Storey Steel Frame"
+                  src="/images/intro-section.jpg"
+                  alt="Civil Construction — Steel Reinforcement & Structural Work"
                   className="w-full aspect-[4/3] object-cover"
                 />
                 <div className="absolute inset-0"
                   style={{ background: "linear-gradient(to top, rgba(23,25,28,0.55) 0%, transparent 50%)" }} />
                 <div className="absolute bottom-0 inset-x-0 p-6">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-[#D97706]">G.B SOLUTIONS PEB</p>
-                  <p className="text-sm font-semibold text-white mt-0.5">Multi-Storey Steel Frame — Under Construction</p>
+                  <p className="text-sm font-semibold text-white mt-0.5">Civil & Structural Construction — Steel Reinforcement Works</p>
                 </div>
               </div>
 
