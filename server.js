@@ -12,14 +12,8 @@ const distDirectory = path.resolve(
 
 app.disable("x-powered-by");
 
-app.options("/api/contact", contactHandler);
-app.post(
-  "/api/contact",
-  express.json({ limit: "16kb" }),
-  (request, response, next) => {
-    Promise.resolve(contactHandler(request, response)).catch(next);
-  },
-);
+// Contact API (must come before the website routes)
+app.all("/api/contact", express.json({ limit: "16kb" }), contactHandler);
 
 app.use(express.static(distDirectory));
 app.use((request, response, next) => {
@@ -45,11 +39,8 @@ app.use((error, request, response, next) => {
   });
 });
 
-const isMainModule =
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-
-if (isMainModule) {
+// Do not start the server while tests are running
+if (!process.env.NODE_TEST_CONTEXT) {
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, "0.0.0.0", () => {
     console.log(`GB Solutions server listening on port ${port}`);
