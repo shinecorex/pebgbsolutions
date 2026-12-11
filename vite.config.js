@@ -10,7 +10,7 @@ export default defineConfig({
     proxy: {
       // Forward /api/* to the Vercel dev server during local development
       '/api': {
-        target: 'http://localhost:3001',
+        target: 'http://localhost:3000',
         changeOrigin: true,
       },
     },

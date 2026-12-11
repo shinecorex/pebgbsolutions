@@ -16,21 +16,25 @@ import { inquiryOptions } from "../data/inquiryOptions";
 import useReveal from "../hooks/useReveal";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
+  const emptyForm = {
     fullName: "",
     email: "",
     phone: "",
-    productService: "service:pre-engineered-buildings",
+    companyName: "",
+    subject: "",
+    service: "service:pre-engineered-buildings",
     address: "",
     message: "",
-  });
+    website: "",
+  };
+  const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState(null);
   const [submission, setSubmission] = useState(null);
   const [submissionError, setSubmissionError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const idempotencyKey = useRef(null);
+  const submittingRef = useRef(false);
 
   const leftRef = useReveal();
   const rightRef = useReveal();
@@ -54,8 +58,10 @@ export default function Contact() {
       errs.phone = "Please enter a valid contact number (8-15 digits)";
     if (formData.address.trim().length < 5)
       errs.address = "Please enter your project address";
-    if (!inquiryOptions.some((option) => option.value === formData.productService))
-      errs.productService = "Please select a product or service";
+    if (formData.subject.trim().length < 3)
+      errs.subject = "Please enter a subject";
+    if (!inquiryOptions.some((option) => option.value === formData.service))
+      errs.service = "Please select a product or service";
     if (!formData.message.trim())
       errs.message = "Please provide a brief description of your project requirements";
     else if (formData.message.trim().length < 10)
@@ -66,46 +72,69 @@ export default function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    idempotencyKey.current = null;
     setSubmissionError("");
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: null }));
   };
 
   const submitInquiry = async () => {
+    if (submittingRef.current) return;
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    if (!idempotencyKey.current) {
-      idempotencyKey.current = window.crypto.randomUUID();
-    }
-
     const submittedPayload = Object.fromEntries(
       Object.entries(formData).map(([field, value]) => [field, value.trim()]),
     );
+    submittingRef.current = true;
     setIsSubmitting(true);
     setSubmissionError("");
     try {
-      const response = await fetch("/api/inquiries", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Idempotency-Key": idempotencyKey.current,
         },
         body: JSON.stringify(submittedPayload),
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok && !result.saved) {
+      const responseText = await response.text();
+      let result = null;
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        result = null;
+      }
+
+      const contentType = response.headers.get("content-type") || "";
+      if (
+        !contentType.includes("application/json") ||
+        !result ||
+        typeof result !== "object"
+      ) {
+        throw new Error(
+          "The server returned an unexpected response. Please try again.",
+        );
+      }
+      if (!response.ok) {
         if (result.errors) setErrors(result.errors);
         throw new Error(result.message || "We could not submit your inquiry. Please try again.");
       }
+      if (
+        result.success !== true ||
+        result.delivery?.customer?.status !== "sent" ||
+        result.delivery?.admin?.status !== "sent"
+      ) {
+        throw new Error(
+          result.message ||
+            "The server did not confirm your inquiry. Please try again.",
+        );
+      }
 
-      if (result.saved && !response.ok) setSubmissionError(result.message);
       setSubmittedData(submittedPayload);
       setSubmission(result);
       setSubmitted(true);
+      setFormData(emptyForm);
     } catch (error) {
       setSubmissionError(
         error instanceof Error
@@ -113,6 +142,7 @@ export default function Contact() {
           : "We could not submit your inquiry. Please try again.",
       );
     } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
@@ -123,7 +153,6 @@ export default function Contact() {
   };
 
   const handleEdit = () => {
-    idempotencyKey.current = null;
     setSubmitted(false);
     setSubmission(null);
     setSubmissionError("");
@@ -271,7 +300,7 @@ export default function Contact() {
                         <div>
                           <h4 className="text-base font-bold text-emerald-900">Inquiry Received</h4>
                           <p className="text-xs text-emerald-700 mt-1 leading-relaxed">
-                            Thank you, <strong>{submittedData.fullName}</strong>. Your inquiry has been saved. Our team will review it and contact you.
+                            Thank you for contacting GB Solutions! Your enquiry has been successfully submitted. Our team will contact you shortly.
                           </p>
                         </div>
                       </div>
@@ -281,7 +310,7 @@ export default function Contact() {
                       <p className="font-bold text-slate-800">Email delivery status</p>
                       {[
                         ["Customer acknowledgement", submission.delivery.customer],
-                        ["GB Solutions notification", submission.delivery.company],
+                        ["GB Solutions notification", submission.delivery.admin],
                       ].map(([label, delivery]) => (
                         <div key={label} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                           <span className="text-slate-700">{label}</span>
@@ -297,24 +326,15 @@ export default function Contact() {
                     </div>
 
                     <div className="p-4 bg-[#DCEAF5] border border-[#B8CEDF] rounded-sm text-xs space-y-2">
-                      <p><strong className="text-slate-800">Product / Service:</strong> {inquiryOptions.find((option) => option.value === submittedData.productService)?.label}</p>
+                      <p><strong className="text-slate-800">Subject:</strong> {submittedData.subject}</p>
+                      <p><strong className="text-slate-800">Product / Service:</strong> {inquiryOptions.find((option) => option.value === submittedData.service)?.label}</p>
+                      {submittedData.companyName && <p><strong className="text-slate-800">Company:</strong> {submittedData.companyName}</p>}
                       <p><strong className="text-slate-800">Client Contact:</strong> {submittedData.phone} | {submittedData.email}</p>
                       <p><strong className="text-slate-800">Address:</strong> {submittedData.address}</p>
                       <p><strong className="text-slate-800">Requirements:</strong> {submittedData.message}</p>
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                      {Object.values(submission.delivery).some((delivery) => delivery.status !== "sent") && (
-                        <button
-                          type="button"
-                          onClick={() => void submitInquiry()}
-                          disabled={isSubmitting}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-amber-600 hover:bg-amber-500 disabled:opacity-60 text-white font-bold text-xs uppercase tracking-wider rounded-sm transition-all duration-200"
-                        >
-                          <Send className="w-4 h-4" />
-                          <span>{isSubmitting ? "Retrying Delivery..." : "Retry Pending Email(s)"}</span>
-                        </button>
-                      )}
                       <button type="button" onClick={handleEdit} disabled={isSubmitting} className="px-4 py-3 bg-[#D5E2EC] hover:bg-[#C9DCEB] disabled:opacity-60 text-slate-700 text-xs font-semibold rounded-sm transition-colors">
                         Start Another Inquiry
                       </button>
@@ -323,6 +343,18 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="website">Website</label>
+                      <input
+                        type="text"
+                        id="website"
+                        name="website"
+                        value={formData.website}
+                        onChange={handleChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
                     {submissionError && (
                       <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-sm text-xs text-red-800">
                         {submissionError} Your details are still here; you can safely retry.
@@ -355,13 +387,29 @@ export default function Contact() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label htmlFor="productService" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        <label htmlFor="companyName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                          Company Name
+                        </label>
+                        <input type="text" id="companyName" name="companyName" value={formData.companyName} onChange={handleChange} placeholder="Company name (optional)" autoComplete="organization" maxLength={120} disabled={isSubmitting} className={inputClass("companyName")} />
+                      </div>
+                      <div>
+                        <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                          Subject <span className="text-amber-600">*</span>
+                        </label>
+                        <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="What can we help you with?" maxLength={200} required disabled={isSubmitting} className={inputClass("subject")} />
+                        {errors.subject && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.subject}</p>}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Product / Service Interested In <span className="text-amber-600">*</span>
                         </label>
-                        <select id="productService" name="productService" value={formData.productService} onChange={handleChange} required disabled={isSubmitting} className={inputClass("productService")}>
+                        <select id="service" name="service" value={formData.service} onChange={handleChange} required disabled={isSubmitting} className={inputClass("service")}>
                           {inquiryOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                         </select>
-                        {errors.productService && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.productService}</p>}
+                        {errors.service && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.service}</p>}
                       </div>
                       <div>
                         <label htmlFor="address" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
