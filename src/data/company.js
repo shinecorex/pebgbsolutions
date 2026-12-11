@@ -18,7 +18,7 @@
     role: "Promoter & Principal Director",
     experience: "15+ Years Experience",
     phone: "9505552033",
-    email: "gbsolutions4@gmail.com",
+    email: "admin@gbsolutionspeb.com",
     bio: "Mr G Satish is a seasoned professional with over 15 years of expertise in the field of pre-fabricated and engineered building structural products. G Satish has a strong technical and business foundation, he has successfully led and contributed to numerous projects that emphasize innovation, efficiency, and sustainability in structural engineering.\n\nUnder his leadership, the company has embraced cutting-edge manufacturing techniques and advanced engineering principles to deliver high-quality, cost-effective solutions tailored to diverse construction needs. His strategic vision focuses on fostering industry collaborations, optimizing production efficiency, and ensuring strict adherence to compliance standards.\n\nWith a deep understanding of market dynamics and evolving construction trends, he continues to spearhead advancements that drive growth, enhance operational excellence, and reinforce the company's reputation as a trusted name in the industry. Through his expertise and commitment to excellence, he remains dedicated to shaping the future of pre-fabricated structural solutions, contributing to the transformation of modern infrastructure development.",
   },
   contact: {
@@ -33,7 +33,7 @@
     },
     phone: "+91 95055 52033",
     phoneRaw: "+919505552033",
-    email: "gbsolutions4@gmail.com",
+    email: "admin@gbsolutionspeb.com",
     whatsappUrl:
       "https://wa.me/919505552033?text=Hello%20G.B%20SOLUTION%20PEB,%20I%20would%20like%20to%20discuss%20an%20industrial%20construction%20project.",
     workingHours: "Monday - Saturday: 9:00 AM - 6:30 PM IST",

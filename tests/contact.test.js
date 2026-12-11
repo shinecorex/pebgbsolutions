@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { companyInfo } from "../src/data/company.js";
 import { inquiryOptions } from "../src/data/inquiryOptions.js";
 import { products, productImages } from "../src/data/products.js";
 import { servicesData } from "../src/data/services.js";
@@ -30,8 +31,14 @@ const smtpConfig = {
   auth: { user: "smtp-user", pass: "smtp-pass" },
   fromEmail: "sender@example.com",
   fromName: "DB Solutions",
-  receiverEmail: "admin@example.com",
+  receiverEmail: "admin@gbsolutionspeb.com",
 };
+
+test("uses the official business email for public contact details and admin enquiries", () => {
+  assert.equal(companyInfo.contact.email, "admin@gbsolutionspeb.com");
+  assert.equal(companyInfo.promoter.email, "admin@gbsolutionspeb.com");
+  assert.equal(smtpConfig.receiverEmail, "admin@gbsolutionspeb.com");
+});
 
 test("normalizes valid contact details and resolves the selected service", () => {
   const contact = normalizeContact({

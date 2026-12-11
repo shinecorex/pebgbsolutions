@@ -41,6 +41,10 @@ untracked `.env` file when using `vercel dev`):
 | `COMPANY_RECEIVER_EMAIL` | Admin inbox for new-enquiry notifications |
 | `ALLOWED_ORIGINS` | Optional comma-separated cross-origin URLs |
 
+Set `COMPANY_RECEIVER_EMAIL` to `admin@gbsolutionspeb.com` in each production
+environment. This admin recipient is configured separately from the SMTP login
+(`SMTP_USER`) and sender (`SMTP_FROM_EMAIL`).
+
 Use `.env.example` as the variable-name reference and never commit populated
 credentials. For a Hostinger SMTP account, use the mailbox credentials and the
 Hostinger SMTP hostname shown in the mailbox control panel. Port `465` normally
