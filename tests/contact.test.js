@@ -11,6 +11,7 @@ import {
   normalizeContact,
   processContactSubmission,
 } from "../api/contact.js";
+import { trackContactConversion } from "../src/analytics.js";
 
 const validContact = {
   fullName: "Asha Rao",
@@ -33,6 +34,24 @@ const smtpConfig = {
   fromName: "DB Solutions",
   receiverEmail: "admin@gbsolutionspeb.com",
 };
+
+test("sends the Google Ads conversion event with the configured contact action", () => {
+  const events = [];
+  globalThis.window = {
+    gtag: (...args) => events.push(args),
+  };
+
+  trackContactConversion();
+
+  assert.deepEqual(events, [
+    [
+      "event",
+      "conversion",
+      { send_to: "AW-18505503462/NtrECOGNtsMdEOaljvhE" },
+    ],
+  ]);
+  delete globalThis.window;
+});
 
 test("uses the official business email for public contact details and admin enquiries", () => {
   assert.equal(companyInfo.contact.email, "admin@gbsolutionspeb.com");

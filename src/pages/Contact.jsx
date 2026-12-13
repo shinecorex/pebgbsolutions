@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import {
   Phone,
   Mail,
@@ -14,6 +14,7 @@ import PageHero from "../components/common/PageHero";
 import { companyInfo } from "../data/company";
 import { inquiryOptions } from "../data/inquiryOptions";
 import useReveal from "../hooks/useReveal";
+import { trackContactConversion } from "../analytics";
 
 export default function Contact() {
   const emptyForm = {
@@ -38,13 +39,6 @@ export default function Contact() {
 
   const leftRef = useReveal();
   const rightRef = useReveal();
-
-  // Google Ads conversion
-  useEffect(() => {
-    window.gtag?.("event", "conversion", {
-      send_to: "AW-18505503462/NtrECOGNtsMdEOaljvhE",
-    });
-  }, []);
 
   const validate = () => {
     const errs = {};
@@ -134,6 +128,7 @@ export default function Contact() {
       setSubmittedData(submittedPayload);
       setSubmission(result);
       setSubmitted(true);
+      trackContactConversion();
       setFormData(emptyForm);
     } catch (error) {
       setSubmissionError(
