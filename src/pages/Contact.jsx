@@ -15,6 +15,10 @@ import { companyInfo } from "../data/company";
 import { inquiryOptions } from "../data/inquiryOptions";
 import useReveal from "../hooks/useReveal";
 import { trackContactConversion } from "../analytics";
+import {
+  createTemplateParams,
+  sendEnquiryEmails,
+} from "../services/enquiryEmail";
 
 export default function Contact() {
   const emptyForm = {
@@ -32,10 +36,14 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [submittedData, setSubmittedData] = useState(null);
-  const [submission, setSubmission] = useState(null);
   const [submissionError, setSubmissionError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [companyEmailSent, setCompanyEmailSent] = useState(false);
+  const [customerEmailSent, setCustomerEmailSent] = useState(false);
   const submittingRef = useRef(false);
+  const companyEmailSentRef = useRef(false);
+  const customerEmailSentRef = useRef(false);
+  const templateParamsRef = useRef(null);
 
   const leftRef = useReveal();
   const rightRef = useReveal();
@@ -60,12 +68,19 @@ export default function Contact() {
       errs.message = "Please provide a brief description of your project requirements";
     else if (formData.message.trim().length < 10)
       errs.message = "Description must be at least 10 characters long";
+    if (formData.website.trim()) errs.website = "Spam check failed";
     return errs;
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (
+      !companyEmailSentRef.current &&
+      !customerEmailSentRef.current
+    ) {
+      templateParamsRef.current = null;
+    }
     setSubmissionError("");
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: null }));
   };
@@ -85,57 +100,50 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmissionError("");
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      if (!templateParamsRef.current) {
+        templateParamsRef.current = createTemplateParams(submittedPayload);
+      }
+      const templateParams = templateParamsRef.current;
+      await sendEnquiryEmails(templateParams, {
+        companyAlreadySent: companyEmailSentRef.current,
+        customerAlreadySent: customerEmailSentRef.current,
+        onCompanySent: () => {
+          companyEmailSentRef.current = true;
+          setCompanyEmailSent(true);
         },
-        body: JSON.stringify(submittedPayload),
+        onCustomerSent: () => {
+          customerEmailSentRef.current = true;
+          setCustomerEmailSent(true);
+        },
       });
-      const responseText = await response.text();
-      let result = null;
-      try {
-        result = JSON.parse(responseText);
-      } catch {
-        result = null;
-      }
-
-      const contentType = response.headers.get("content-type") || "";
-      if (
-        !contentType.includes("application/json") ||
-        !result ||
-        typeof result !== "object"
-      ) {
-        throw new Error(
-          "The server returned an unexpected response. Please try again.",
-        );
-      }
-      if (!response.ok) {
-        if (result.errors) setErrors(result.errors);
-        throw new Error(result.message || "We could not submit your inquiry. Please try again.");
-      }
-      if (
-        result.success !== true ||
-        result.delivery?.customer?.status !== "sent" ||
-        result.delivery?.admin?.status !== "sent"
-      ) {
-        throw new Error(
-          result.message ||
-            "The server did not confirm your inquiry. Please try again.",
-        );
-      }
 
       setSubmittedData(submittedPayload);
-      setSubmission(result);
       setSubmitted(true);
       trackContactConversion();
       setFormData(emptyForm);
+      companyEmailSentRef.current = false;
+      customerEmailSentRef.current = false;
+      setCompanyEmailSent(false);
+      setCustomerEmailSent(false);
+      templateParamsRef.current = null;
     } catch (error) {
-      setSubmissionError(
-        error instanceof Error
-          ? error.message
-          : "We could not submit your inquiry. Please try again.",
-      );
+      if (error?.code === "EMAILJS_NOT_CONFIGURED") {
+        setSubmissionError(
+          "Email delivery is not configured yet. Please contact us directly or try again later.",
+        );
+      } else if (companyEmailSentRef.current) {
+        setSubmissionError(
+          "GB Solutions received your enquiry, but we could not send the acknowledgement email. Your details are preserved; retry to send only the acknowledgement.",
+        );
+      } else if (customerEmailSentRef.current) {
+        setSubmissionError(
+          "Your acknowledgement was sent, but we could not deliver the enquiry to GB Solutions. Your details are preserved; retry to send only the company notification.",
+        );
+      } else {
+        setSubmissionError(
+          "We could not deliver either enquiry email. Your details are preserved; please try again.",
+        );
+      }
     } finally {
       submittingRef.current = false;
       setIsSubmitting(false);
@@ -149,10 +157,11 @@ export default function Contact() {
 
   const handleEdit = () => {
     setSubmitted(false);
-    setSubmission(null);
     setSubmissionError("");
   };
 
+  const isFormLocked =
+    isSubmitting || companyEmailSent || customerEmailSent;
   const inputClass = (field) =>
     `w-full px-4 py-3 text-sm bg-[#DCEAF5] border rounded-sm focus:bg-[#F0F6FA] focus:outline-none focus:ring-1 transition-all duration-200 ${
       errors[field]
@@ -295,29 +304,10 @@ export default function Contact() {
                         <div>
                           <h4 className="text-base font-bold text-emerald-900">Inquiry Received</h4>
                           <p className="text-xs text-emerald-700 mt-1 leading-relaxed">
-                            Thank you for contacting GB Solutions! Your enquiry has been successfully submitted. Our team will contact you shortly.
+                            Thank you for contacting GB Solutions PEB! Your enquiry has been successfully submitted. Our team will contact you soon.
                           </p>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="p-4 bg-[#DCEAF5] border border-[#B8CEDF] rounded-sm text-xs space-y-3">
-                      <p className="font-bold text-slate-800">Email delivery status</p>
-                      {[
-                        ["Customer acknowledgement", submission.delivery.customer],
-                        ["GB Solutions notification", submission.delivery.admin],
-                      ].map(([label, delivery]) => (
-                        <div key={label} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                          <span className="text-slate-700">{label}</span>
-                          <span className={`font-semibold ${delivery.status === "sent" ? "text-emerald-700" : "text-amber-700"}`}>
-                            {delivery.status === "sent"
-                              ? "Accepted by email provider"
-                              : delivery.status === "sending"
-                                ? "Delivery in progress"
-                                : "Not yet accepted"}
-                          </span>
-                        </div>
-                      ))}
                     </div>
 
                     <div className="p-4 bg-[#DCEAF5] border border-[#B8CEDF] rounded-sm text-xs space-y-2">
@@ -348,6 +338,7 @@ export default function Contact() {
                         onChange={handleChange}
                         tabIndex={-1}
                         autoComplete="off"
+                        disabled={isFormLocked}
                       />
                     </div>
                     {submissionError && (
@@ -359,7 +350,7 @@ export default function Contact() {
                       <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         Full Name <span className="text-amber-600">*</span>
                       </label>
-                      <input type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="e.g., Rajesh Kumar" autoComplete="name" maxLength={120} required disabled={isSubmitting} className={inputClass("fullName")} />
+                      <input type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="e.g., Rajesh Kumar" autoComplete="name" maxLength={120} required disabled={isFormLocked} className={inputClass("fullName")} />
                       {errors.fullName && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.fullName}</p>}
                     </div>
 
@@ -368,14 +359,14 @@ export default function Contact() {
                         <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Email Address <span className="text-amber-600">*</span>
                         </label>
-                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} placeholder="client@company.com" autoComplete="email" maxLength={254} required disabled={isSubmitting} className={inputClass("email")} />
+                        <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} placeholder="client@company.com" autoComplete="email" maxLength={254} required disabled={isFormLocked} className={inputClass("email")} />
                         {errors.email && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.email}</p>}
                       </div>
                       <div>
                         <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Phone Number <span className="text-amber-600">*</span>
                         </label>
-                        <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 95055 52033" autoComplete="tel" maxLength={20} required disabled={isSubmitting} className={inputClass("phone")} />
+                        <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91 95055 52033" autoComplete="tel" maxLength={20} required disabled={isFormLocked} className={inputClass("phone")} />
                         {errors.phone && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.phone}</p>}
                       </div>
                     </div>
@@ -385,13 +376,13 @@ export default function Contact() {
                         <label htmlFor="companyName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Company Name
                         </label>
-                        <input type="text" id="companyName" name="companyName" value={formData.companyName} onChange={handleChange} placeholder="Company name (optional)" autoComplete="organization" maxLength={120} disabled={isSubmitting} className={inputClass("companyName")} />
+                        <input type="text" id="companyName" name="companyName" value={formData.companyName} onChange={handleChange} placeholder="Company name (optional)" autoComplete="organization" maxLength={120} disabled={isFormLocked} className={inputClass("companyName")} />
                       </div>
                       <div>
                         <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Subject <span className="text-amber-600">*</span>
                         </label>
-                        <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="What can we help you with?" maxLength={200} required disabled={isSubmitting} className={inputClass("subject")} />
+                        <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="What can we help you with?" maxLength={200} required disabled={isFormLocked} className={inputClass("subject")} />
                         {errors.subject && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.subject}</p>}
                       </div>
                     </div>
@@ -401,7 +392,7 @@ export default function Contact() {
                         <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Product / Service Interested In <span className="text-amber-600">*</span>
                         </label>
-                        <select id="service" name="service" value={formData.service} onChange={handleChange} required disabled={isSubmitting} className={inputClass("service")}>
+                        <select id="service" name="service" value={formData.service} onChange={handleChange} required disabled={isFormLocked} className={inputClass("service")}>
                           {inquiryOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                         </select>
                         {errors.service && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.service}</p>}
@@ -410,7 +401,7 @@ export default function Contact() {
                         <label htmlFor="address" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                           Address / Project Site Location <span className="text-amber-600">*</span>
                         </label>
-                        <input type="text" id="address" name="address" value={formData.address} onChange={handleChange} placeholder="Street, area, city and postal code" autoComplete="street-address" maxLength={500} required disabled={isSubmitting} className={inputClass("address")} />
+                        <input type="text" id="address" name="address" value={formData.address} onChange={handleChange} placeholder="Street, area, city and postal code" autoComplete="street-address" maxLength={500} required disabled={isFormLocked} className={inputClass("address")} />
                         {errors.address && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.address}</p>}
                       </div>
                     </div>
@@ -419,7 +410,7 @@ export default function Contact() {
                       <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                         Project Description / Scope <span className="text-amber-600">*</span>
                       </label>
-                      <textarea id="message" name="message" rows={4} value={formData.message} onChange={handleChange} placeholder="Please describe clear-span requirements, eave height, crane capacity, foundation readiness, or timeline..." minLength={10} maxLength={5000} required disabled={isSubmitting} className={inputClass("message")} />
+                      <textarea id="message" name="message" rows={4} value={formData.message} onChange={handleChange} placeholder="Please describe clear-span requirements, eave height, crane capacity, foundation readiness, or timeline..." minLength={10} maxLength={5000} required disabled={isFormLocked} className={inputClass("message")} />
                       {errors.message && <p className="mt-1.5 text-xs text-red-600 flex items-center gap-1"><AlertCircle className="w-3.5 h-3.5" />{errors.message}</p>}
                     </div>
 
@@ -430,7 +421,15 @@ export default function Contact() {
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-600 hover:bg-amber-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs uppercase tracking-wider rounded-sm transition-all duration-200 hover:shadow-lg hover:shadow-orange-900/30 hover:-translate-y-0.5"
                       >
                         {isSubmitting ? <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4" />}
-                        <span>{isSubmitting ? "Submitting..." : "Submit Project Inquiry"}</span>
+                        <span>
+                          {isSubmitting
+                            ? "Submitting..."
+                            : companyEmailSent
+                              ? "Retry Acknowledgement"
+                              : customerEmailSent
+                                ? "Retry Company Notification"
+                                : "Submit Project Inquiry"}
+                        </span>
                       </button>
                     </div>
 
